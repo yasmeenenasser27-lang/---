@@ -1,22 +1,26 @@
 :root {
-  /* ألوان الوضع الفاتح (الافتراضي) */
+  /* ألوان الوضع الفاتح (الافتراضي) - أزرق */
   --bg-color: #f4f7f6;
-  --text-color: #2d3436;
+  --text-color: #222c2e;
   --card-bg: #ffffff;
-  --primary-color: #059669; /* أخضر زيتي مريح */
-  --secondary-color: #10b981;
+  --primary-color:#8104b2 ; /* أزرق فاتح مريح */
+  --secondary-color: #ba0fd8; /* أزرق داكن */
   --accent-color: #d4af37; /* ذهبي هادئ */
   --circle-bg: #e5e7eb;
   --border-color: #e2e8f0;
+
+  /* ضفنا المتغير هنا لحجم الخط الأساسي */
+  --base-font-size: 16px;
+  font-size: var(--base-font-size);
 }
 
 .dark-mode {
-  /* ألوان الوضع الداكن */
-  --bg-color: #111827;
+  /* ألوان الوضع الداكن - بنفسجي */
+  --bg-color:   #191627;
   --text-color: #f3f4f6;
-  --card-bg: #1f2937;
-  --primary-color: #10b981;
-  --secondary-color: #059669;
+  --card-bg:#130f26;
+  --primary-color: #0037ff; /* بنفسجي جميل */
+  --secondary-color: #6567ea; /* بنفسجي أفتح */
   --accent-color: #fbbf24;
   --circle-bg: #374151;
   --border-color: #374151;
@@ -27,11 +31,11 @@
 body {
   background-color: var(--bg-color);
   color: var(--text-color);
-  transition: background 0.3s, color 0.3s;
+  transition: background 0.3s, color 0.3s, font-size 0.2s; /* ضفنا تأثير للحجم */
   padding-bottom: 50px;
 }
 
-/* Navbar */
+/* Navbar*/
 .navbar {
   display: flex; justify-content: space-between; align-items: center;
   padding: 15px 25px; background: var(--card-bg);
@@ -39,7 +43,13 @@ body {
   transition: background 0.3s;
 }
 .nav-brand { font-family: 'Amiri', serif; font-size: 1.5rem; font-weight: 700; color: var(--primary-color); }
-.theme-btn { background: none; border: none; font-size: 1.4rem; color: var(--text-color); cursor: pointer; outline: none; }
+.theme-btn { background: none; border: none; font-size: 1.4rem; color: var(--text-color); cursor: pointer; outline: none; margin-left: 10px; }
+
+/* ضفنا تنسيق لحاوية الأزرار */
+.theme-controls {
+    display: flex;
+    align-items: center;
+}
 
 /* Streak Badge (Navbar) */
 .streak-badge {
@@ -214,35 +224,20 @@ body {
 .quran-field { margin-bottom: 15px; text-align: right; }
 .quran-field label { font-weight: bold; display: block; margin-bottom: 8px; color: var(--text-color); }
 .quran-select {
-  width: 100%; padding: 10px; font-size: 16px; border-radius: 8px;
+  width: 100%; padding: 10px; font-size: 1rem; border-radius: 8px;
   border: 1px solid var(--border-color); outline: none; font-family: inherit;
   background: var(--bg-color); color: var(--text-color);
 }
 .quran-audio-wrap { text-align: center; margin-top: 15px; }
 .quran-audio-wrap audio { width: 100%; border-radius: 30px; }
 
-.read-surah-btn {
-  background-color: var(--primary-color); color: white; border: none;
-  padding: 12px 20px; border-radius: 8px; cursor: pointer; font-family: inherit;
-  font-size: 16px; width: 100%; margin-top: 15px; transition: opacity 0.2s;
-}
-.read-surah-btn:hover { opacity: 0.9; }
-
-.surah-text-box {
-  display: none; margin-top: 20px; padding: 20px;
-  background: var(--bg-color); border: 1px solid var(--border-color); border-radius: 12px;
-  max-height: 420px; overflow-y: auto; text-align: justify; direction: rtl;
-  font-family: 'Amiri', serif; font-size: 26px; line-height: 2.3; color: var(--text-color);
-}
-.surah-text-box.open { display: block; }
-
-.quran-loading { text-align: center; font-size: 18px; color: var(--text-color); opacity: 0.6; padding: 10px 0; }
+.quran-loading { text-align: center; font-size: 1.2rem; color: var(--text-color); opacity: 0.6; padding: 10px 0; }
 .quran-error { color: #ef4444; text-align: center; font-size: 1rem; }
 .surah-title-box { text-align: center; color: var(--primary-color); font-weight: bold; margin-bottom: 20px; font-size: 1.5rem; }
-.bismillah-box { text-align: center; margin-bottom: 15px; font-size: 28px; color: var(--text-color); }
+.bismillah-box { text-align: center; margin-bottom: 15px; font-size: 1.8rem; color: var(--text-color); }
 .ayah-num-badge {
   display: inline-block; border: 2px solid var(--primary-color); border-radius: 50%;
-  min-width: 34px; height: 34px; line-height: 30px; text-align: center; font-size: 15px;
+  min-width: 34px; height: 34px; line-height: 30px; text-align: center; font-size: 0.95rem;
   margin: 0 5px; color: var(--primary-color); font-family: 'Cairo', sans-serif; vertical-align: middle;
 }
 /* تنسيقات تبويب المشاركة الجديد */
@@ -261,7 +256,7 @@ body {
     border: none;
     border-radius: 50px;
     color: white;
-    font-size: 22px;
+    font-size: 1.3rem;
     font-family: 'Cairo', sans-serif;
     font-weight: bold;
     cursor: pointer;
@@ -294,7 +289,7 @@ body {
     border: none;
     border-radius: 8px;
     color: white;
-    font-size: 14px;
+    font-size: 0.9rem;
     font-family: 'Cairo', sans-serif;
     font-weight: 600;
     cursor: pointer;
@@ -313,7 +308,7 @@ body {
     border: none;
     border-radius: 50%;
     color: white;
-    font-size: 20px;
+    font-size: 1.2rem;
     cursor: pointer;
     display: flex;
     align-items: center;
@@ -334,7 +329,48 @@ body {
     gap: 8px;
     align-items: center;
 }
-
 .buttons-row.bottom-row .btn-messenger {
     flex: 1; /* يجعل زر المسنجر يتوسع لملء الفراغ */
+}
+/* تثبيت شريط التنقل بالكامل */
+.navbar {
+  font-size: 16px !important;
+}
+
+/* تثبيت حاوية التبويبات */
+.tabs-container {
+  font-size: 14px !important;
+}
+
+/* تثبيت حجم أزرار التبويبات */
+ .tab-btn {
+  font-size: 14px !important;
+  padding: 8px 14px !important;
+  height: 40px !important;
+  line-height: 1 !important;
+  flex-shrink: 0; /* منع انكماش الأزرار */
+}
+
+/* تثبيت أبعاد وأيقونات أزرار التكبير/التصغير والوضع الليلي */
+ .theme-controls {
+  font-size: 16px !important; 
+} 
+
+.theme-controls .theme-btn {
+  font-size: 20px !important;
+  width: 36px !important;
+  height: 36px !important;
+  padding: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+/* 1. استهداف عدسة التصغير لجعلها أصغر */
+#font-decrease i {
+    font-size:20px; /* حجم أصغر من الحجم الافتراضي */
+    opacity: 0.9;       /* شفافية بسيطة لتبدو أخف */
+}
+/* 2. استهداف عدسة التكبير لجعلها أكبر */
+#font-increase i {
+    font-size: 35px; /* حجم أكبر بشكل ملحوظ */
 }

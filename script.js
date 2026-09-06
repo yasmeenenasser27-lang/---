@@ -1,3 +1,41 @@
+// --- ضفنا هذا القسم الجديد للتحكم في حجم الخط ---
+const fontDecreaseBtn = document.getElementById("font-decrease");
+const fontIncreaseBtn = document.getElementById("font-increase");
+const rootElement = document.documentElement; // عنصر html
+let currentFontSize =
+  parseFloat(
+    getComputedStyle(rootElement).getPropertyValue("--base-font-size"),
+  ) || 16;
+const fontStep = 1;
+const minFontSize = 12;
+const maxFontSize = 24;
+
+// استرجاع الحجم المحفوظ
+if (localStorage.getItem("fontSize")) {
+  currentFontSize = parseFloat(localStorage.getItem("fontSize"));
+  rootElement.style.setProperty("--base-font-size", currentFontSize + "px");
+}
+
+fontDecreaseBtn.addEventListener("click", () => {
+  if (currentFontSize > minFontSize) {
+    currentFontSize -= fontStep;
+    updateFontSize();
+  }
+});
+
+fontIncreaseBtn.addEventListener("click", () => {
+  if (currentFontSize < maxFontSize) {
+    currentFontSize += fontStep;
+    updateFontSize();
+  }
+});
+
+function updateFontSize() {
+  rootElement.style.setProperty("--base-font-size", currentFontSize + "px");
+  localStorage.setItem("fontSize", currentFontSize + "px"); // حفظ الحجم
+}
+// --- نهاية القسم الجديد ---
+
 // --- 1. إدارة التبويبات (Tabs) ---
 function openTab(tabId) {
   // إخفاء كل المحتوى
@@ -38,18 +76,17 @@ themeBtn.addEventListener("click", () => {
 // --- 3. نظام التسبيح التفاعلي ---
 // استرجاع البيانات عند الفتح
 window.onload = () => {
-  for (let i = 1; i <= 15; i++) {
+  for (let i = 1; i <= 16; i++) {
     let id = "c" + i;
     let savedVal = localStorage.getItem(id);
     const card = document.getElementById(id);
     if (!card) continue; // تجاوز أي رقم غير موجود في الصفحة
     if (savedVal) {
       card.innerText = savedVal;
-      // كل عدادات التسبيح هدفها 100 (يطابق الـ onclick في HTML)
-      updateProgress(id, savedVal, 100);
-      if (parseInt(savedVal) >= 100) {
-        card.closest(".counter-card").style.borderColor =
-          "var(--accent-color)";
+      // كل عدادات التسبيح هدفها 1000 (يطابق الـ onclick في HTML)
+      updateProgress(id, savedVal, 1000);
+      if (parseInt(savedVal) >= 1000) {
+        card.closest(".counter-card").style.borderColor = "var(--accent-color)";
       }
     }
   }
@@ -85,13 +122,13 @@ function incrementCounter(id, maxLimit, cardElement) {
 // تحديث الدائرة حول العداد
 function updateProgress(id, currentVal, maxVal) {
   const circle = document.getElementById("prog-" + id);
-  const percentage = (currentVal / maxVal) * 100;
+  const percentage = (currentVal / maxVal) * 1000;
   circle.style.background = `conic-gradient(var(--primary-color) ${percentage}%, var(--circle-bg) ${percentage}%)`;
 }
 
 // تصفير جميع العدادات
 function resetCounters() {
-  for (let i = 1; i <= 15; i++) {
+  for (let i = 1; i <= 16; i++) {
     let id = "c" + i;
     document.getElementById(id).innerText = "0";
     localStorage.removeItem(id);
@@ -100,31 +137,44 @@ function resetCounters() {
       "var(--border-color)";
   }
 }
+function decrementAzkar(btn, maxCount) {
+  // جلب العنصر الذي يعرض العداد
+  const badge = btn.previousElementSibling;
 
-// --- 4. عداد أذكار الصباح والمساء ---
-function decrementAzkar(btn, maxVal) {
-  let currentText = btn.innerText;
+  // جلب الرقم الحالي، أو استخدام الرقم الأقصى إذا كانت هذه أول ضغطة
+  let currentCount = parseInt(badge.getAttribute("data-count")) || maxCount;
 
-  if (currentText.includes("سبّح")) {
-    btn.innerText = `باقي ${maxVal - 1}`;
-  } else {
-    let remain = parseInt(currentText.replace(/\D/g, ""));
-    if (remain > 1) {
-      btn.innerText = `باقي ${remain - 1}`;
-    } else {
+  if (currentCount > 0) {
+    currentCount--; // إنقاص العداد بمقدار 1
+    badge.setAttribute("data-count", currentCount); // تحديث الرقم المخزن
+
+    if (currentCount === 0) {
+      // 1. تحديث العداد (البادج)
+      badge.innerHTML = "0";
+      badge.style.backgroundColor = " #484f51";
+      badge.style.color = "#fff";
+
+      // 2. التعديل المطلوب: تغيير نص زر "سبّح" إلى "اكتمل"
       btn.innerHTML = '<i class="fas fa-check"></i> اكتمل';
-      btn.classList.add("done");
+      btn.style.backgroundColor = "#484f51"; // تغيير لون الزر للأخضر
+      btn.style.color = "#fff";
+      btn.style.border = "none";
+
+      // 3. تعطيل الزر
       btn.disabled = true;
+      btn.style.cursor = "not-allowed";
+
+      // 4. إخفات لون الكارت بالكامل لتمييز الأذكار المنتهية
+      const azkarItem = btn.closest(".azkar-item, .azkar-sitem");
+      if (azkarItem) {
+        azkarItem.style.opacity = "0.5";
+        azkarItem.style.transition = "opacity 0.3s ease";
+      }
+    } else {
+      // إذا لم يصل لصفر بعد: اكتب "باقي كذا"
+      badge.innerHTML = `باقي ${currentCount}`;
     }
   }
-  if (navigator.vibrate) navigator.vibrate(30);
-
-  // تسجيل النشاط للستريك والإحصائيات
-  const azkarItem = btn.closest(".azkar-item");
-  const azkarText = azkarItem
-    ? azkarItem.querySelector(".azkar-text")?.innerText.trim().slice(0, 30)
-    : "ذكر بعد الصلاة";
-  recordActivity(azkarText || "ذكر بعد الصلاة", 1);
 }
 
 // --- 4ب. الستريك والإحصائيات الأسبوعية ---
@@ -234,7 +284,8 @@ function renderStatsPanel() {
         topName = name;
       }
     });
-    topEl.innerText = topCount > 0 ? `${topName} (${topCount} مرة)` : "لا يوجد بعد";
+    topEl.innerText =
+      topCount > 0 ? `${topName} (${topCount} مرة)` : "لا يوجد بعد";
   }
 
   const totalWeekEl = document.getElementById("week-total-count");
@@ -344,7 +395,6 @@ function nativeShare() {
     copyShareLink();
   }
 }
-
 function copyShareLink() {
   navigator.clipboard.writeText(window.location.href).then(() => {
     alert("تم نسخ الرابط بنجاح!");
